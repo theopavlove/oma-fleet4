@@ -1,7 +1,5 @@
 import OMAStatements.S_oeis_a164012
 
-namespace OMA.P_oeis_a164012
-
 open OMA.S_oeis_a164012 Finset
 
 lemma L2 (k r : ℕ) (hk : 36 < k) (hr : r ≤ 11) : lowerDiv (k * (k + r)) = k := by
@@ -16,7 +14,7 @@ lemma L2 (k r : ℕ) (hk : 36 < k) (hr : r ≤ 11) : lowerDiv (k * (k + r)) = k 
   have := Nat.le_of_dvd (Nat.mul_pos (by omega) (by omega)) ((Nat.dvd_add_right hd.1.1).1 (show k + s ∣ k * (k + (s + t)) + s * t from ⟨k + t, by ring⟩))
   nlinarith
 
-lemma solve : ∀ n : ℕ, 36 < n → a n = n * (n + 11) := by
+theorem OMA.solution : type_of% @OMA.S_oeis_a164012.main := by
   intro n hn
   rw [a, if_neg (by omega), T]
   have hc : Nat.count (fun j => lowerDiv j = n) (n * (n + 11)) = 11 := by
@@ -39,7 +37,3 @@ lemma solve : ∀ n : ℕ, 36 < n → a n = n * (n + 11) := by
       card_image_of_injective _ fun x y h => by simpa using Nat.eq_of_mul_eq_mul_left (by omega) h]
     simp
   simpa [hc] using Nat.nth_count (p := (lowerDiv · = n)) (L2 n 11 hn le_rfl)
-
-end OMA.P_oeis_a164012
-
-theorem OMA.solution : type_of% @OMA.S_oeis_a164012.main := OMA.P_oeis_a164012.solve
